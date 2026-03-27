@@ -1,0 +1,9 @@
+{
+  "name": "how-we-found-other-worlds",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "serve": "python3 -m http.server 8000",
+    "fetch:data": "node scripts/fetch_exoplanet_data.mjs"
+  }
+}

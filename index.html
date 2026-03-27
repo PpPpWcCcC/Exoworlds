@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>How We Found Other Worlds</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <div class="page-shell">
+    <header class="hero card">
+      <div class="eyebrow">CSC316 — Assignment 3 / Interactive Visualization</div>
+      <h1>How We Found Other Worlds</h1>
+      <p class="hero-copy">
+        The exoplanet catalog is not a neutral picture of the galaxy. It is shaped by how astronomers look.
+        Use the timeline, filters, and linked views below to explore how discovery methods changed which kinds of planets entered NASA’s archive.
+      </p>
+      <div class="story-buttons" id="story-buttons">
+        <button class="story-btn active" data-story="all">Full catalog</button>
+        <button class="story-btn" data-story="pioneers">Pioneer era</button>
+        <button class="story-btn" data-story="transit">Transit boom</button>
+        <button class="story-btn" data-story="outer">Outer frontiers</button>
+      </div>
+      <p class="story-note" id="story-note">
+        Start with the full catalog, then brush a time window or click a story preset to watch the known population change.
+      </p>
+    </header>
+
+    <section class="controls card">
+      <div class="control-block">
+        <label for="search-input">Search planet or host</label>
+        <input id="search-input" type="search" placeholder="e.g. 51 Peg, TRAPPIST-1 e" autocomplete="off" />
+      </div>
+
+      <div class="control-block compact">
+        <label for="locale-select">Discovery locale</label>
+        <select id="locale-select">
+          <option value="All">All</option>
+          <option value="Ground">Ground</option>
+          <option value="Space">Space</option>
+        </select>
+      </div>
+
+      <div class="control-block wide">
+        <span class="control-label">Scatter y-axis / atlas dot size</span>
+        <div class="pill-row" id="metric-buttons">
+          <button class="pill-btn active" data-metric="pl_rade">Radius</button>
+          <button class="pill-btn" data-metric="pl_bmasse">Mass</button>
+          <button class="pill-btn" data-metric="pl_eqt">Temperature</button>
+        </div>
+      </div>
+
+      <div class="control-block wide">
+        <span class="control-label">Discovery methods</span>
+        <div class="chip-row" id="method-filters"></div>
+      </div>
+
+      <div class="control-block wide">
+        <span class="control-label">Planet size classes</span>
+        <div class="chip-row" id="size-filters"></div>
+      </div>
+
+      <div class="control-actions">
+        <button id="play-button" class="ghost-btn">Play through years</button>
+        <button id="reset-button" class="ghost-btn">Reset filters</button>
+      </div>
+    </section>
+
+    <section class="stats-grid" id="stats-grid">
+      <article class="stat-card card">
+        <div class="stat-label">Visible planets</div>
+        <div class="stat-value" id="stat-visible">—</div>
+      </article>
+      <article class="stat-card card">
+        <div class="stat-label">Dominant method</div>
+        <div class="stat-value" id="stat-method">—</div>
+      </article>
+      <article class="stat-card card">
+        <div class="stat-label">Median orbital period</div>
+        <div class="stat-value" id="stat-period">—</div>
+      </article>
+      <article class="stat-card card">
+        <div class="stat-label" id="stat-metric-label">Median radius</div>
+        <div class="stat-value" id="stat-metric">—</div>
+      </article>
+    </section>
+
+    <section class="card chart-card timeline-card">
+      <div class="section-heading">
+        <div>
+          <h2>Discovery timeline</h2>
+          <p class="chart-caption">Brush a year range to focus the two linked views below. The stacked areas respect all active filters except the year window itself.</p>
+        </div>
+        <div class="range-readout" id="year-range-readout">1992–2026</div>
+      </div>
+      <div id="timeline-chart" class="chart-frame large"></div>
+    </section>
+
+    <section class="analysis-grid">
+      <article class="card chart-card">
+        <div class="section-heading tight">
+          <div>
+            <h2>Bias map: orbital period vs selected metric</h2>
+            <p class="chart-caption" id="scatter-caption">Only planets with both orbital period and the selected y-variable are shown. Log scales compress the enormous dynamic range.</p>
+          </div>
+        </div>
+        <div id="scatter-plot" class="chart-frame"></div>
+      </article>
+
+      <article class="card chart-card">
+        <div class="section-heading tight">
+          <div>
+            <h2>Orbit atlas</h2>
+            <p class="chart-caption">Each sector is a discovery method group. Radius encodes semi-major axis; older discoveries appear earlier within each sector.</p>
+          </div>
+        </div>
+        <div id="orbit-atlas" class="chart-frame"></div>
+      </article>
+    </section>
+
+    <section class="detail-grid">
+      <article class="card detail-card">
+        <h2>Selected planet</h2>
+        <div id="detail-panel" class="detail-panel">
+          <p class="empty-detail">Hover for quick details. Click a point in either view to lock a planet here and highlight it across both charts.</p>
+        </div>
+      </article>
+
+      <article class="card note-card">
+        <h2>How to read this graphic</h2>
+        <ul class="reading-notes">
+          <li>The timeline shows when each discovery method surged or stalled.</li>
+          <li>The scatter plot shows bias directly: different methods reveal different parts of planet parameter space.</li>
+          <li>The orbit atlas turns abstract scale into something spatial: transits crowd close to the star, while imaging and microlensing reach farther out.</li>
+          <li>Rare methods are grouped into <strong>Timing</strong> and <strong>Other</strong> to keep the display readable.</li>
+        </ul>
+      </article>
+    </section>
+
+    <footer class="footer-note card">
+      <p>
+        Data source: NASA Exoplanet Archive, Planetary Systems Composite Parameters.
+      </p>
+    </footer>
+  </div>
+
+  <div id="tooltip" class="tooltip hidden"></div>
+
+  <script src="js/vendor/d3.min.js"></script>
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
